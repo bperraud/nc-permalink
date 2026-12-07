@@ -74,7 +74,8 @@ class Notifier implements INotifier {
         $now = $this->time->getDateTime()->getTimestamp();
         $expiration = $share->getExpirationDate()->getTimeStamp();
 
-        $days = intdiv($expiration - $now, 86400);
+        $params = $notification->getSubjectParameters();
+        $days = (int)($params['days'] ?? 0);
 
         $notification->setParsedSubject(
             $l->t('Share will expire soon')
@@ -102,3 +103,4 @@ class Notifier implements INotifier {
         return $notification;
     }
 }
+

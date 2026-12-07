@@ -44,6 +44,8 @@ class ExpirationNotification extends Command {
                 $minTime->add(new \DateInterval('P1D'));
                 $minTime->setTime(0, 0, 0);
 
+                
+
                 $days = (int) $this->appConfig->getAppValueString(
                     SettingsKey::FilesharingExpirationDays->value,
                     '0'
@@ -60,6 +62,8 @@ class ExpirationNotification extends Command {
                 $shares = $this->shareManager->getAllShares();
                 $now = $this->time->getDateTime();
 
+                $days = intdiv($expiration - $now, 86400);
+
                 /** @var IShare $share */
                 foreach ($shares as $share) {
                         if ($share->getExpirationDate() === null
@@ -73,7 +77,7 @@ class ExpirationNotification extends Command {
                         $notification->setApp('permalink')
                                 ->setDateTime($now)
                                 ->setObject('share', $share->getFullId())
-                                ->setSubject('expiresNextWeek');
+                                ->setSubject('expiresNextWeek', ['days' => $days]);
 
                         // Only send to initiator for now
                         $notification->setUser($share->getSharedBy());
@@ -82,4 +86,5 @@ class ExpirationNotification extends Command {
                 return 0;
         }
 }
+
 
