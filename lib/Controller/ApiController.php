@@ -88,9 +88,7 @@ class ApiController extends Controller {
             );
         }
         $response = $this->httpService->curl_get("link/api/v1/?uid=" . $share->getId());
-        return new JSONResponse(
-            $response->getData(),
-        );
+        return $response;
 	}
 
     private function fullSharelinkPathByToken(string $token) : string {

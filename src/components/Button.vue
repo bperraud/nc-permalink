@@ -60,7 +60,9 @@ export default {
             const link = encodeURIComponent(this.fullFilePath())
 
             try {
-                const response = await axios.get(generateUrl('apps/permalink/api/link') + `?path=${link}`)
+                const response = await axios.get(generateUrl('apps/permalink/api/link') + `?path=${link}`,{
+                    validateStatus: (status) => status >= 200 && status < 300 || status === 400,
+                })
                 if (response.data.permalink) {
                     this.permalink = response.data.permalink
                     this.activeButtonComponent = 'PermalinkVue'

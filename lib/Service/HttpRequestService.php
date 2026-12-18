@@ -100,6 +100,8 @@ class HttpRequestService {
 
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 15);
 
         // ❗ Disabling SSL certificate validation (use only in dev/test)
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Disable peer verification
@@ -108,6 +110,8 @@ class HttpRequestService {
         $response = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
+        $this->logger->warning('Error in response: ' . $response . ' ' . $httpCode);
+
         if ($response === false) {
             $error = curl_error($ch);
             curl_close($ch);
@@ -115,7 +119,6 @@ class HttpRequestService {
         }
 
         curl_close($ch);
-        /* return new Response(json_decode($response, true), (int) $httpCode), 'application/json'); */
         return new JSONResponse(json_decode($response, true), (int) $httpCode);
     }
 }

@@ -41,6 +41,6 @@ class ShareDeletedListener implements IEventListener {
             $path = null;
         }
         # delete permalink in django app
-        $response = $this->httpService->curl_delete("link/api/v1/?uid=" . $share->getId() . "&path=" . $path);
+        $response = $this->httpService->curl_delete("link/api/v1/?uid=" . $share->getId() . "&delete_listener_triggered=" . "true");
 	}
 }
